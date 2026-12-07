@@ -70,6 +70,9 @@
   .leggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
   .legs a{display:block;font-size:13px;text-decoration:none;color:#2b2622;background:#fff;border:1px solid var(--paper2);border-radius:10px;padding:8px 10px}
   .legs a b{color:var(--red);margin-right:6px}
+  .fullwalk{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;margin-bottom:12px}
+  .fullwalk a{background:#fee500;border-color:#e8d200;color:#3c1e1e;font-size:12.5px;line-height:1.5}
+  .fullwalk a b{display:block;color:#3c1e1e;font-size:14.5px;margin:0 0 2px}
   .lbl{font-size:12px;fill:var(--ink);font-weight:500}
   .area{font-family:"Noto Serif KR",serif;font-size:15px;fill:var(--pine);opacity:.9}
   .badge text{font-size:11px;font-weight:700;fill:#fff}
@@ -158,7 +161,8 @@
     </div>
   </div>
 
-  <div class="legs"><h3>카카오맵 구간별 도보 길찾기</h3><p>누르면 카카오맵에서 두 장소 사이 걷는 길과 시간이 자세히 나와요.</p><div id="legs" class="leggrid"></div></div>
+  <div class="legs"><h3>카카오맵 걷는 길 보기</h3><p>전체 산책길은 두 번에 나눠서 보여줘요. 구간별 버튼은 두 장소 사이 걷는 길과 시간이 자세히 나와요.</p>
+    <div class="fullwalk"><a id="full1" target="_blank" rel="noopener"><b>전체 걷는 길 보기 ①</b>안국역 > 정독도서관 > 삼청동 > 8경 > 31번지 > 북촌로11길</a><a id="full2" target="_blank" rel="noopener"><b>전체 걷는 길 보기 ②</b>북촌로11길 > 3경 > 계동길 > 1경 창덕궁 > 다반 안국</a></div><div id="legs" class="leggrid"></div></div>
 
   <div class="notes">
     <div class="note"><b>레드존 시간 지키기</b>북촌로11길 일대는 17:00부터 다음 날 10:00까지 관광객 출입이 제한돼요. 16시 20분쯤 지나가도록 짰어요.</div>
@@ -205,6 +209,8 @@ const NV = KM.map(k => k[0] === "p"
 STOPS.forEach((s,i)=>s.link=NV[i]);
 // 구간별 카카오맵 도보 길찾기 (출발지 > 도착지)
 const pt = k => encodeURIComponent(k[1]) + "," + k[2] + "," + k[3];
+// 전체 걷는 길: 경유지 개수 제한 때문에 산책 앞부분(1~6)과 뒷부분(6~10) 두 개로 나눔
+const FULL = [[0,5],[5,9]].map(([a,b]) => "https://map.kakao.com/link/by/walk/" + KM.slice(a, b + 1).map(pt).join("/"));
 const WALK = KM.slice(0, -1).map((k, i) => "https://map.kakao.com/link/by/walk/" + pt(k) + "/" + pt(KM[i + 1]));
 const TOTAL = 360, DURATION = 30000; // 30초 동안 15:00~21:00 재생
 // 재생 진행률(0~1)과 시계(분)의 대응: 산책은 천천히, 식사·카페 시간은 빠르게
@@ -248,6 +254,7 @@ STOPS.forEach((s, i) => {
   g.appendChild(b); g.appendChild(t);
 });
 
+document.getElementById("full1").href = FULL[0]; document.getElementById("full2").href = FULL[1];
 // 구간별 길찾기 목록
 const legs = document.getElementById("legs");
 WALK.forEach((u, i) => {
