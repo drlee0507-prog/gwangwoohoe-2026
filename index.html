@@ -63,6 +63,13 @@
   a.nv{display:inline-block;margin-top:6px;font-size:12px;color:#3c1e1e;font-weight:700;text-decoration:none;background:#fee500;border-radius:99px;padding:2px 10px}
   a.nv:hover{filter:brightness(.95)}
   .note a{color:#03a94d;font-weight:700}
+  a.nv.walk{background:#2b2622;color:#fee500}
+  .legs{margin-top:16px;background:#fbf7ef;border:1px solid var(--paper2);border-radius:14px;padding:14px 16px}
+  .legs h3{font-size:15px;margin:0 0 4px}
+  .legs p{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+  .leggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+  .legs a{display:block;font-size:13px;text-decoration:none;color:#2b2622;background:#fff;border:1px solid var(--paper2);border-radius:10px;padding:8px 10px}
+  .legs a b{color:var(--red);margin-right:6px}
   .lbl{font-size:12px;fill:var(--ink);font-weight:500}
   .area{font-family:"Noto Serif KR",serif;font-size:15px;fill:var(--pine);opacity:.9}
   .badge text{font-size:11px;font-weight:700;fill:#fff}
@@ -151,6 +158,8 @@
     </div>
   </div>
 
+  <div class="legs"><h3>카카오맵 구간별 도보 길찾기</h3><p>누르면 카카오맵에서 두 장소 사이 걷는 길과 시간이 자세히 나와요.</p><div id="legs" class="leggrid"></div></div>
+
   <div class="notes">
     <div class="note"><b>레드존 시간 지키기</b>북촌로11길 일대는 17:00부터 다음 날 10:00까지 관광객 출입이 제한돼요. 16시 20분쯤 지나가도록 짰어요.</div>
     <div class="note"><b>편한 신발</b>삼청동 돌계단과 가회동 언덕에 오르막이 조금 있어요. 반대로 돌아서 오르막은 초반에 끝나요.</div>
@@ -187,13 +196,16 @@ const KM = [
   ["p","북촌3경 가회동 11번지",37.5823011,126.9853429],
   ["p","북촌문화센터",37.5790313,126.9864082],
   ["p","북촌1경 창덕궁 전경",37.579289,126.988588],
-  ["s","다반 안국"],
+  ["s","다반 안국",37.57715,126.98896],
   ["p","카페 수달",37.5766275,126.9844313]
 ];
 const NV = KM.map(k => k[0] === "p"
   ? "https://map.kakao.com/link/map/" + encodeURIComponent(k[1]) + "," + k[2] + "," + k[3]
   : "https://map.kakao.com/link/search/" + encodeURIComponent(k[1]));
 STOPS.forEach((s,i)=>s.link=NV[i]);
+// 구간별 카카오맵 도보 길찾기 (출발지 > 도착지)
+const pt = k => encodeURIComponent(k[1]) + "," + k[2] + "," + k[3];
+const WALK = KM.slice(0, -1).map((k, i) => "https://map.kakao.com/link/by/walk/" + pt(k) + "/" + pt(KM[i + 1]));
 const TOTAL = 360, DURATION = 30000; // 30초 동안 15:00~21:00 재생
 // 재생 진행률(0~1)과 시계(분)의 대응: 산책은 천천히, 식사·카페 시간은 빠르게
 const KEYS = [[0,0],[0.68,150],[0.80,260],[0.88,270],[1,360]];
@@ -234,6 +246,15 @@ STOPS.forEach((s, i) => {
   t.style.paintOrder = "stroke"; t.style.stroke = "#f5efe3"; t.style.strokeWidth = "4";
   t.textContent = fmt(s.m) + " " + s.n.split(" · ")[0];
   g.appendChild(b); g.appendChild(t);
+});
+
+// 구간별 길찾기 목록
+const legs = document.getElementById("legs");
+WALK.forEach((u, i) => {
+  const li = document.createElement("div");
+  const a = STOPS[i].n.split(" · ")[0], b = STOPS[i + 1].n.split(" · ")[0];
+  li.innerHTML = `<a href="${u}" target="_blank" rel="noopener"><b>${i + 1}>${i + 2}</b>${a} > ${b}</a>`;
+  legs.appendChild(li);
 });
 
 // 일정 목록
@@ -282,7 +303,7 @@ function setMinute(m){
   if (i !== current) {
     current = i;
     const s = STOPS[i];
-    now.innerHTML = `<div class="t">${i + 1}번째 · ${fmt(s.m)}</div><div class="n">${s.n}</div><div class="d">${s.d}</div><a class="nv" href="${s.link}" target="_blank" rel="noopener">카카오맵에서 정확한 위치 보기</a>`;
+    now.innerHTML = `<div class="t">${i + 1}번째 · ${fmt(s.m)}</div><div class="n">${s.n}</div><div class="d">${s.d}</div><a class="nv" href="${s.link}" target="_blank" rel="noopener">카카오맵에서 정확한 위치 보기</a>${i < STOPS.length - 1 ? ` <a class="nv walk" href="${WALK[i]}" target="_blank" rel="noopener">다음 장소까지 걷는 길 보기</a>` : ""}`;
     document.getElementById("dayphase").textContent = s.n.split(" · ")[0];
     [...list.children].forEach((li, k) => { li.classList.toggle("active", k === i); li.classList.toggle("done", k < i); });
   }
