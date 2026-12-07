@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<link rel="preload" href="music/bgm.mp3" as="audio">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>광우회 연말모임 북촌 산책 코스</title>
@@ -300,9 +301,10 @@ const Music = (() => {
   const VOL = 0.7;
   let audio = null, on = true, fadeId = null;
   function el(){
-    if (!audio){ audio = new Audio("music/bgm.mp3"); audio.loop = true; audio.preload = "auto"; audio.volume = VOL; }
+    if (!audio){ audio = new Audio("music/bgm.mp3"); audio.loop = true; audio.preload = "auto"; audio.volume = VOL; audio.load(); }
     return audio;
   }
+  el(); // 페이지가 열리자마자 음악을 미리 받아둬서 시작 버튼을 누르면 바로 나오게
   function clearFade(){ if (fadeId){ clearInterval(fadeId); fadeId = null; } }
   return {
     get on(){ return on; },
@@ -343,7 +345,7 @@ setProgress(0);
 const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const startEl = document.getElementById("start");
 function hideStart(){ startEl.classList.add("hide"); }
-document.getElementById("startBtn").onclick = () => { hideStart(); setProgress(0); play(true); };
+document.getElementById("startBtn").onclick = () => { Music.start(true); hideStart(); setProgress(0); play(false); };
 ["play","replay"].forEach(id => document.getElementById(id).addEventListener("click", hideStart));
 list.addEventListener("click", hideStart);
 </script>
