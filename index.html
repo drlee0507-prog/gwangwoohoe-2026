@@ -207,9 +207,6 @@ const NV = KM.map(k => k[0] === "p"
   ? "https://map.kakao.com/link/map/" + encodeURIComponent(k[1]) + "," + k[2] + "," + k[3]
   : "https://map.kakao.com/link/search/" + encodeURIComponent(k[1]));
 STOPS.forEach((s,i)=>s.link=NV[i]);
-// 식당과 카페는 네이버 지도로 안내
-STOPS[9].link = "https://map.naver.com/p/search/%EB%8B%A4%EB%B0%98%20%EC%95%88%EA%B5%AD"; STOPS[9].naver = true;
-STOPS[10].link = "https://map.naver.com/p/search/%EC%B9%B4%ED%8E%98%20%EC%88%98%EB%8B%AC%20%EC%95%88%EA%B5%AD"; STOPS[10].naver = true;
 // 구간별 카카오맵 도보 길찾기 (출발지 > 도착지)
 const pt = k => encodeURIComponent(k[1]) + "," + k[2] + "," + k[3];
 // 전체 걷는 길: 경유지 개수 제한 때문에 산책 앞부분(1~6)과 뒷부분(6~10) 두 개로 나눔
