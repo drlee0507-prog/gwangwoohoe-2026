@@ -118,12 +118,12 @@
         <text class="area" x="22" y="430">경복궁</text>
         <path d="M120 0 L330 0 L300 70 L150 85 Z" fill="var(--pine-soft)" opacity=".8"/>
         <text class="area" x="190" y="45">삼청공원 방향</text>
-        <path d="M505 330 L600 300 L600 760 L520 770 Z" fill="var(--pine-soft)"/>
+        <path d="M505 330 L600 300 L600 626 L520 630 Z" fill="var(--pine-soft)"/>
         <text class="area" x="528" y="560">창덕궁</text>
 
         <!-- 주요 도로 -->
         <path d="M110 650 L600 640" stroke="var(--road)" stroke-width="16" fill="none"/>
-        <text class="lbl" x="440" y="630" fill="#8a7d6b">율곡로</text>
+        <text class="lbl" x="150" y="674" fill="#8a7d6b">율곡로</text>
         <path d="M323 650 L330 400 L300 250 L250 90" stroke="var(--road)" stroke-width="10" fill="none"/>
         <text class="lbl" x="336" y="560" transform="rotate(-88 336 560)" style="fill:#8a7d6b">북촌로</text>
         <path d="M150 85 L146 171 L208 360 L240 520 L300 650" stroke="var(--road)" stroke-width="9" fill="none"/>
@@ -166,7 +166,7 @@
     <div class="note"><b>조용히 걷기</b>주민이 실제로 사는 동네라 골목에서는 목소리를 낮춰주세요.</div>
     <div class="note"><b>저녁 17:30 다반 안국</b>율곡로 88 1층, 네이버 예약 완료(17:30). 산책 못 오는 친구는 17:30까지 여기로 바로 오면 돼요. <a href="https://map.kakao.com/link/search/다반%20안국" target="_blank" rel="noopener">카카오맵</a></div>
     <div class="note"><b>차 가져오는 친구</b>저녁부터 오는 친구는 다반 건물(율곡로 88) 주차장에 바로 대면 돼요. 주차 무료 시간은 식당에서 확인 후 공지. 북촌 골목 안으로는 차를 몰고 들어가지 마세요.</div>
-    <div class="note"><b>카페 19:30 카페 수달</b>다반에서 율곡로 따라 걸어서 7~8분, 안국역 근처 한옥 재즈 카페. 키오스크 주문. 21:00 마무리 후 안국역으로. <a href="https://map.kakao.com/link/map/카페%20수달,37.5766275,126.9844313" target="_blank" rel="noopener">카카오맵</a></div>
+    <div class="note"><b>카페 19:30 카페 수달</b>다반에서 율곡로 따라 서쪽으로 걷다가 길 건너 7~8분, 안국역 근처 한옥 재즈 카페. 키오스크 주문. 21:00 마무리 후 안국역으로. <a href="https://map.kakao.com/link/map/카페%20수달,37.5766275,126.9844313" target="_blank" rel="noopener">카카오맵</a></div>
   </div>
   <div style="margin-top:14px;font-size:12px;color:var(--muted);text-align:right">배경음악: Unbreakable Ties - leberch (Pixabay)</div>
 </div>
@@ -181,9 +181,9 @@ const STOPS = [
   {m:75,  x:236, y:250, n:"4~7경 북촌로11길 한옥골목", d:"기와지붕이 겹쳐 보이는 대표 포토스팟. 산책 기념사진 찍기 좋은 곳. 17시 전에 통과", lx:16, ly:-9, red:true},
   {m:95,  x:317, y:265, n:"3경 가회동 11번지", d:"북촌로12길 일대, 한옥 공방과 전통 가옥이 모인 골목", lx:16, ly:5},
   {m:110, x:370, y:471, n:"계동길 · 북촌문화센터", d:"옛 골목길과 한옥 문화센터. 잠깐 쉬어가기", lx:14, ly:6},
-  {m:125, x:479, y:455, n:"1경 창덕궁 전경 · 2경 원서동 공방길", d:"해 질 무렵 창덕궁 담장을 따라 걷는 조용한 길. 여기서 다반까지 걸어서 5분", lx:-12, ly:-14, anchor:"end"},
-  {m:150, x:498, y:590, n:"다반 안국 · 저녁 식사", d:"17:30~19:20 율곡로 88 1층(네이버 예약 완료). 식사 후 바로 가는 친구가 있어서 단체사진은 여기서!", lx:-14, ly:-8, anchor:"end", dep:260, meal:true},
-  {m:270, x:272, y:623, n:"카페 수달 · 카페", d:"19:30~21:00 율곡로를 따라 서쪽으로 7~8분. 재즈가 흐르는 한옥 카페에서 차 한잔하며 정다운 대화. 21:00 마무리", lx:-14, ly:5, anchor:"end", meal:true}
+  {m:125, x:479, y:455, n:"1경 창덕궁 전경 · 2경 원서동 공방길", d:"해 질 무렵 창덕궁 담장을 따라 걷는 조용한 길. 율곡로를 건너 다반까지 걸어서 5분", lx:-12, ly:-14, anchor:"end"},
+  {m:150, x:494, y:674, n:"다반 안국 · 저녁 식사", d:"17:30~19:20 율곡로 88 1층(네이버 예약 완료). 식사 후 바로 가는 친구가 있어서 단체사진은 여기서!", lx:-16, ly:20, anchor:"end", dep:260, meal:true},
+  {m:270, x:272, y:623, n:"카페 수달 · 카페", d:"19:30~21:00 율곡로를 따라 서쪽으로 걷다가 길을 건너 7~8분. 재즈가 흐르는 한옥 카페에서 차 한잔하며 정다운 대화. 21:00 마무리", lx:-14, ly:5, anchor:"end", meal:true}
 ];
 // 각 경유지의 정확한 위치: 카카오맵 핀 링크 (이름, 위도, 경도). 좌표가 없는 곳은 카카오맵 검색
 const KM = [
@@ -196,7 +196,7 @@ const KM = [
   ["p","북촌3경 가회동 11번지",37.5823011,126.9853429],
   ["p","북촌문화센터",37.5790313,126.9864082],
   ["p","북촌1경 창덕궁 전경",37.579289,126.988588],
-  ["s","다반 안국",37.57715,126.98896],
+  ["s","다반 안국",37.5766,126.9893],
   ["p","카페 수달",37.5766275,126.9844313]
 ];
 const NV = KM.map(k => k[0] === "p"
